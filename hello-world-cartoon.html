@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hello World - 卡通版</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(180deg, #a0e7e5 0%, #b4f2e1 30%, #fbe7c6 60%, #f7d9c4 100%);
+      font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI', system-ui, sans-serif;
+      overflow: hidden;
+    }
+
+    /* 背景装饰：漂浮的云朵 */
+    .cloud {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.7;
+      animation: floatCloud 8s ease-in-out infinite;
+    }
+    .cloud::before,
+    .cloud::after {
+      content: '';
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+    }
+    .cloud-1 {
+      width: 120px; height: 50px;
+      top: 10%; left: 10%;
+      border-radius: 50px;
+      animation-delay: 0s;
+    }
+    .cloud-1::before { width: 50px; height: 50px; top: -25px; left: 20px; }
+    .cloud-1::after  { width: 70px; height: 45px; top: -20px; left: 50px; }
+
+    .cloud-2 {
+      width: 150px; height: 55px;
+      top: 15%; right: 12%;
+      border-radius: 50px;
+      animation-delay: 3s;
+    }
+    .cloud-2::before { width: 60px; height: 55px; top: -28px; left: 25px; }
+    .cloud-2::after  { width: 80px; height: 50px; top: -22px; left: 60px; }
+
+    .cloud-3 {
+      width: 100px; height: 40px;
+      top: 70%; left: 8%;
+      border-radius: 40px;
+      animation-delay: 5s;
+    }
+    .cloud-3::before { width: 40px; height: 40px; top: -20px; left: 15px; }
+    .cloud-3::after  { width: 55px; height: 35px; top: -15px; left: 40px; }
+
+    /* 草地 */
+    .ground {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 100px;
+      background: linear-gradient(180deg, #7ec850, #5da83a);
+      border-radius: 60% 70% 0 0 / 30px 30px 0 0;
+    }
+
+    /* 小花 */
+    .flower {
+      position: absolute;
+      bottom: 80px;
+      animation: sway 3s ease-in-out infinite;
+    }
+    .flower-stem {
+      width: 3px; height: 40px;
+      background: #5da83a;
+      margin: 0 auto;
+    }
+    .flower-head {
+      position: relative;
+      width: 24px; height: 24px;
+    }
+    .petal {
+      position: absolute;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+    }
+    .petal:nth-child(1) { top: -6px; left: 6px; }
+    .petal:nth-child(2) { top: 6px; left: 12px; }
+    .petal:nth-child(3) { top: 12px; left: 0; }
+    .petal:nth-child(4) { top: 6px; left: -6px; }
+    .petal:nth-child(5) { top: -6px; left: 6px; width: 8px; height: 8px; background: #ffe066; border-radius: 50%; z-index: 1; }
+
+    .flower-1 { left: 15%; animation-delay: 0s; }
+    .flower-1 .petal { background: #ff6b6b; }
+    .flower-2 { left: 35%; animation-delay: 0.5s; }
+    .flower-2 .petal { background: #ffd93d; }
+    .flower-3 { left: 65%; animation-delay: 1s; }
+    .flower-3 .petal { background: #ff6b6b; }
+    .flower-4 { left: 82%; animation-delay: 1.5s; }
+    .flower-4 .petal { background: #ff8fab; }
+
+    /* 主卡片 */
+    .card {
+      position: relative;
+      z-index: 1;
+      background: white;
+      border-radius: 40px;
+      padding: 50px 60px;
+      text-align: center;
+      box-shadow:
+        0 10px 0 #e0e0e0,
+        0 12px 30px rgba(0, 0, 0, 0.12);
+      animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border: 4px solid #333;
+    }
+
+    /* 卡通眼睛装饰 */
+    .eyes {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 18px;
+    }
+    .eye {
+      width: 32px; height: 32px;
+      background: #333;
+      border-radius: 50%;
+      position: relative;
+      animation: blink 3s ease-in-out infinite;
+    }
+    .eye::after {
+      content: '';
+      position: absolute;
+      width: 12px; height: 12px;
+      background: white;
+      border-radius: 50%;
+      top: 6px; left: 6px;
+    }
+
+    h1 {
+      font-size: 56px;
+      font-weight: 800;
+      color: #333;
+      margin-bottom: 8px;
+      letter-spacing: 2px;
+      text-shadow: 3px 3px 0 #ffd93d;
+    }
+
+    .subtitle {
+      font-size: 20px;
+      color: #888;
+      margin-bottom: 28px;
+      font-weight: 500;
+    }
+
+    /* 按钮 */
+    .btn {
+      display: inline-block;
+      padding: 14px 40px;
+      background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+      color: white;
+      border: 3px solid #333;
+      border-radius: 50px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #cc5555;
+      transition: all 0.1s;
+      user-select: none;
+    }
+    .btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #cc5555;
+    }
+
+    /* 星星 */
+    .star {
+      position: absolute;
+      font-size: 24px;
+      animation: twinkle 2s ease-in-out infinite;
+    }
+    .star-1 { top: -20px; left: -15px; animation-delay: 0s; }
+    .star-2 { top: -30px; right: -10px; animation-delay: 0.8s; }
+    .star-3 { bottom: -20px; left: 20px; animation-delay: 1.4s; }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.3) rotate(-5deg); }
+      to   { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+
+    @keyframes blink {
+      0%, 96%, 100% { transform: scaleY(1); }
+      98%           { transform: scaleY(0.1); }
+    }
+
+    @keyframes floatCloud {
+      0%, 100% { transform: translateX(0); }
+      50%      { transform: translateX(30px); }
+    }
+
+    @keyframes sway {
+      0%, 100% { transform: rotate(-2deg); }
+      50%      { transform: rotate(2deg); }
+    }
+
+    @keyframes twinkle {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+      50%      { transform: scale(1.3) rotate(15deg); opacity: 0.6; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 背景元素 -->
+  <div class="cloud cloud-1"></div>
+  <div class="cloud cloud-2"></div>
+  <div class="cloud cloud-3"></div>
+
+  <div class="ground"></div>
+
+  <div class="flower flower-1">
+    <div class="flower-head">
+      <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+    </div>
+    <div class="flower-stem"></div>
+  </div>
+  <div class="flower flower-2">
+    <div class="flower-head">
+      <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+    </div>
+    <div class="flower-stem"></div>
+  </div>
+  <div class="flower flower-3">
+    <div class="flower-head">
+      <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+    </div>
+    <div class="flower-stem"></div>
+  </div>
+  <div class="flower flower-4">
+    <div class="flower-head">
+      <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+    </div>
+    <div class="flower-stem"></div>
+  </div>
+
+  <!-- 主体 -->
+  <div class="card">
+    <div class="star star-1">&#11088;</div>
+    <div class="star star-2">&#127775;</div>
+    <div class="star star-3">&#11088;</div>
+    <div class="eyes">
+      <div class="eye"></div>
+      <div class="eye"></div>
+    </div>
+    <h1>Hello World!</h1>
+    <p class="subtitle">&#127881; 准备好开启奇妙旅程了吗？ &#127881;</p>
+    <div class="btn" onclick="this.innerHTML = '&#127881; 太棒了！'">点我一下</div>
+  </div>
+</body>
+</html>
